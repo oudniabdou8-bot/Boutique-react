@@ -9,6 +9,7 @@ import "./App.css";
 
 const App = () => {
   const [panier, setPanier] = useState([]);
+  const [favoris, setFavoris] = useState([]);
 
   const ajouterAuPanier = (produit) => {
     setPanier((ancien) =>
@@ -22,12 +23,25 @@ const App = () => {
     setPanier((ancien) => ancien.filter((article) => article.id !== id));
   };
 
+  const basculerFavori = (id) => {
+    setFavoris((ancien) =>
+      ancien.includes(id)
+        ? ancien.filter((favori) => favori !== id)
+        : [...ancien, id]
+    );
+  };
+
   return (
     <div className="app">
       <Header nombreArticles={panier.length} />
       <main>
         <Section titre="Nos produits">
-          <ProductList Produits={Produits} ajouterAuPanier={ajouterAuPanier} />
+          <ProductList
+            Produits={Produits}
+            ajouterAuPanier={ajouterAuPanier}
+            favoris={favoris}
+            basculerFavori={basculerFavori}
+          />
         </Section>
         <Section titre="Mon panier">
           <Panier articles={panier} onSupprimer={supprimerDuPanier} />

@@ -173,3 +173,10 @@ main {
   font-weight: bold;
   font-size: 1.3rem;
 }
+.card__coeur {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 1.8rem;
+  cursor: pointer;
+}

@@ -1,6 +1,15 @@
 import { formatPrix } from "../utils/format";
 
-const ProductCard = ({ title, price, thumbnail, discountPercentage, stock, onAjouter }) => {
+const ProductCard = ({
+  title,
+  price,
+  thumbnail,
+  discountPercentage,
+  stock,
+  onAjouter,
+  estFavori,
+  onBasculerFavori,
+}) => {
   const estPromo = discountPercentage > 10;
   const stockLimite = stock < 10;
 
@@ -13,6 +22,9 @@ const ProductCard = ({ title, price, thumbnail, discountPercentage, stock, onAjo
       <img className="card__image" src={thumbnail} alt={title} />
       <h3 className="card__title">{title}</h3>
       <p className="card__price">{formatPrix(price)}</p>
+      <button className="card__coeur" onClick={onBasculerFavori} aria-label="Favori">
+        {estFavori ? "♥" : "♡"}
+      </button>
       <button className="card__button" onClick={onAjouter}>
         Ajouter au panier
       </button>
