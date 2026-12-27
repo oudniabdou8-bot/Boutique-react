@@ -180,3 +180,23 @@ main {
   font-size: 1.8rem;
   cursor: pointer;
 }
+.filtre {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filtre__bouton {
+  background: white;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 6px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.filtre__bouton--actif {
+  background: #2563eb;
+  color: white;
+}
