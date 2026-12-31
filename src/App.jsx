@@ -7,6 +7,7 @@ import Panier from "./composants/Panier";
 import CategoryFilter from "./composants/CategoryFilter";
 import BarreRecherche from "./composants/BarreRecherche";
 import FormulaireContact from "./composants/FormulaireContact";
+import FormulaireCommande from "./composants/FormulaireCommande";
 import Produits, { categories } from "./Data/Produits";
 import "./App.css";
 
@@ -15,6 +16,7 @@ const App = () => {
   const [favoris, setFavoris] = useState([]);
   const [categorie, setCategorie] = useState("tous");
   const [recherche, setRecherche] = useState("");
+  const [merci, setMerci] = useState("");
 
   const produitsAffiches = Produits.filter(
     (p) =>
@@ -23,6 +25,7 @@ const App = () => {
   );
 
   const ajouterAuPanier = (produit) => {
+    setMerci("");
     setPanier((ancien) =>
       ancien.some((article) => article.id === produit.id)
         ? ancien
@@ -40,6 +43,11 @@ const App = () => {
         ? ancien.filter((favori) => favori !== id)
         : [...ancien, id]
     );
+  };
+
+  const confirmerCommande = (nom) => {
+    setPanier([]);
+    setMerci(`Merci ${nom}, votre commande est enregistrée`);
   };
 
   return (
@@ -68,10 +76,14 @@ const App = () => {
         </Section>
         <Section titre="Mon panier">
           <Panier articles={panier} onSupprimer={supprimerDuPanier} />
+          {panier.length > 0 && (
+            <FormulaireCommande onConfirmer={confirmerCommande} />
+          )}
+          {merci && <p>{merci}</p>}
         </Section>
         <Section titre="Contactez-nous">
-  <FormulaireContact />
-</Section>
+          <FormulaireContact />
+        </Section>
       </main>
       <Footer />
     </div>
