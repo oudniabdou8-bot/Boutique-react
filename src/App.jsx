@@ -6,6 +6,7 @@ import ProductList from "./composants/ProductList";
 import Panier from "./composants/Panier";
 import CategoryFilter from "./composants/CategoryFilter";
 import BarreRecherche from "./composants/BarreRecherche";
+import FormulaireContact from "./composants/FormulaireContact";
 import Produits, { categories } from "./Data/Produits";
 import "./App.css";
 
@@ -68,6 +69,9 @@ const App = () => {
         <Section titre="Mon panier">
           <Panier articles={panier} onSupprimer={supprimerDuPanier} />
         </Section>
+        <Section titre="Contactez-nous">
+  <FormulaireContact />
+</Section>
       </main>
       <Footer />
     </div>
